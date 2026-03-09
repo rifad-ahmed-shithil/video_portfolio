@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ================= HERO ================= -->
+{% include "sections/hero.html" %}
+
+
+<!-- ================= ABOUT ================= -->
+{% include "sections/about.html" %}
+
+
+<!-- ================= SKILLS ================= -->
+{% include "sections/skills.html" %}
+
+
+<!-- ================= VIDEO PORTFOLIO ================= -->
+{% include "sections/video_portfolio.html" %}
+
+
+<!-- ================= WEBSITE PORTFOLIO ================= -->
+{% include "sections/website_portfolio.html" %}
+
+
+<!-- ================= SOFTWARE ================= -->
+{% include "sections/software_section.html" %}
+
+
+<!-- ================= HIRE ME ================= -->
+{% include "sections/hire_me.html" %}
+
+<script>
+function likeContent(type, id) {
+    fetch(`/like/${type}/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById(`${type}-like-${id}`).innerText = data.likes;
+    });
+}
+</script>
+
+{% endblock %}

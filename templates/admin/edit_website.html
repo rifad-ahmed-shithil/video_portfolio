@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="glass p-10 rounded-3xl max-w-5xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Edit Website
+        </h2>
+
+        <a href="/admin-websites"
+           class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+    </div>
+
+    <!-- ================= CURRENT SCREENSHOTS ================= -->
+    <div class="mb-10">
+        <h3 class="text-xl font-semibold mb-6 text-indigo-300">
+            Current Screenshots
+        </h3>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+            {% for img in images %}
+            <div class="relative group">
+
+                <img src="{{ url_for('static', filename='uploads/websites/screenshots/' + img[2]) }}"
+                     class="rounded-xl object-cover w-full h-32">
+
+                <a href="/admin-delete-website-image/{{ img[0] }}/{{ website[0] }}"
+                   onclick="return confirm('Delete this screenshot?')"
+                   class="absolute inset-0 bg-black/60 hidden group-hover:flex 
+                          items-center justify-center text-red-400 font-semibold">
+                    Delete
+                </a>
+
+            </div>
+            {% endfor %}
+
+            {% if images|length == 0 %}
+            <div class="col-span-full text-sm opacity-60">
+                No screenshots uploaded yet.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- ================= EDIT FORM ================= -->
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="space-y-6">
+
+        <!-- Title -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Website Title</label>
+            <input type="text"
+                   name="title"
+                   value="{{ website[1] }}"
+                   required
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Live URL -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Live URL</label>
+            <input type="url"
+                   name="live_url"
+                   value="{{ website[3] }}"
+                   required
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Description</label>
+            <textarea name="description"
+                      rows="4"
+                      required
+                      class="w-full px-4 py-3 rounded-xl 
+                             bg-white/10 border border-white/20">{{ website[2] }}</textarea>
+        </div>
+
+        <!-- Add More Screenshots -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Add More Screenshots
+            </label>
+            <input type="file"
+                   name="screenshots"
+                   multiple
+                   accept="image/*"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 
+                       rounded-xl font-semibold transition">
+            Update Website
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

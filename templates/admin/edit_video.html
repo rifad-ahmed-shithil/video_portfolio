@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="glass p-10 rounded-3xl max-w-4xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Edit Video
+        </h2>
+
+        <a href="/admin-videos"
+           class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+    </div>
+
+    <!-- Current Preview -->
+    <div class="mb-8 grid md:grid-cols-2 gap-6">
+
+        <div>
+            <p class="mb-2 text-sm opacity-70">Current Video</p>
+            <video controls class="w-full rounded-xl">
+                <source src="{{ url_for('static', filename='uploads/videos/' + video[3]) }}">
+            </video>
+        </div>
+
+        <div>
+            <p class="mb-2 text-sm opacity-70">Current Thumbnail</p>
+
+            {% if video[4] %}
+            <img src="{{ url_for('static', filename='uploads/video_thumbnails/' + video[4]) }}"
+                 class="w-full rounded-xl object-cover">
+            {% else %}
+            <div class="w-full h-40 bg-black flex items-center justify-center rounded-xl">
+                No Thumbnail
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Edit Form -->
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="space-y-6">
+
+        <!-- Title -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Title</label>
+            <input type="text"
+                   name="title"
+                   value="{{ video[1] }}"
+                   required
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Description</label>
+            <textarea name="description"
+                      rows="4"
+                      required
+                      class="w-full px-4 py-3 rounded-xl 
+                             bg-white/10 border border-white/20">{{ video[2] }}</textarea>
+        </div>
+
+        <!-- Replace Thumbnail -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Replace Thumbnail (Optional)
+            </label>
+            <input type="file"
+                   name="thumbnail"
+                   accept="image/*"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Replace Video -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Replace Video File (Optional)
+            </label>
+            <input type="file"
+                   name="video"
+                   accept="video/*"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 
+                       rounded-xl font-semibold transition">
+            Update Video
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="glass p-10 rounded-3xl">
+
+    <div class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Analytics Dashboard
+        </h2>
+
+        <a href="/admin-dashboard"
+           class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+    </div>
+
+    <!-- ================= STAT CARDS ================= -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Videos</p>
+            <h3 class="text-2xl font-bold">{{ total_videos }}</h3>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Websites</p>
+            <h3 class="text-2xl font-bold">{{ total_websites }}</h3>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Software</p>
+            <h3 class="text-2xl font-bold">{{ total_software }}</h3>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Hire Requests</p>
+            <h3 class="text-2xl font-bold">{{ total_hire }}</h3>
+        </div>
+
+    </div>
+
+    <!-- ================= SECOND ROW ================= -->
+    <div class="grid md:grid-cols-3 gap-6 mb-12">
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Total Likes</p>
+            <h3 class="text-2xl font-bold text-red-400">
+                {{ total_likes }}
+            </h3>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Total Video Views</p>
+            <h3 class="text-2xl font-bold text-blue-400">
+                {{ total_views }}
+            </h3>
+        </div>
+
+        <div class="glass p-6 rounded-2xl text-center">
+            <p class="text-sm opacity-70">Total Downloads</p>
+            <h3 class="text-2xl font-bold text-green-400">
+                {{ total_downloads }}
+            </h3>
+        </div>
+
+    </div>
+
+    <!-- ================= CHART ================= -->
+    <div class="glass p-8 rounded-2xl">
+
+        <canvas id="mainChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+const ctx = document.getElementById('mainChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Videos', 'Websites', 'Software', 'Hire Requests'],
+        datasets: [{
+            label: 'Content Overview',
+            data: [
+                {{ total_videos }},
+                {{ total_websites }},
+                {{ total_software }},
+                {{ total_hire }}
+            ],
+            backgroundColor: [
+                'rgba(99,102,241,0.7)',
+                'rgba(168,85,247,0.7)',
+                'rgba(34,197,94,0.7)',
+                'rgba(239,68,68,0.7)'
+            ],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="glass p-10 rounded-3xl">
+
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Hire Messages
+        </h2>
+
+        <a href="/admin-dashboard"
+           class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+    </div>
+
+    {% if messages %}
+    <div class="space-y-6">
+
+        {% for msg in messages %}
+        <div class="glass p-6 rounded-2xl">
+
+            <!-- Top Info -->
+            <div class="flex justify-between items-center mb-4">
+
+                <div>
+                    <h3 class="font-semibold">
+                        {{ msg[1] }}
+                    </h3>
+                    <p class="text-sm opacity-70">
+                        {{ msg[2] }}
+                    </p>
+                </div>
+
+                <div class="text-xs opacity-60 text-right">
+                    {{ msg[4] }}
+                </div>
+
+            </div>
+
+            <!-- Message -->
+            <div class="text-sm opacity-80 mb-4 whitespace-pre-line">
+                {{ msg[3] }}
+            </div>
+
+            <!-- Actions -->
+            <div class="text-right">
+                <a href="/admin-delete-hire/{{ msg[0] }}"
+                   onclick="return confirm('Delete this message?')"
+                   class="text-red-400 hover:underline text-sm">
+                    Delete
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center opacity-70">
+        No hire requests yet.
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

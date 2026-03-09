@@ -1,0 +1,59 @@
+rifad_dev_platform/
+│
+├── app.py
+├── config.py
+├── database.db
+├── requirements.txt
+│
+├── static/
+│   ├── uploads/
+│   │   ├── videos/
+│   │   ├── video_thumbnails/
+│   │   ├── websites/
+│   │   │   ├── screenshots/
+│   │   ├── software/
+│   │   │   ├── files/
+│   │   │   ├── previews/
+│   │   └── profile/
+│   │       └── rifad.jpg
+│   │
+│   ├── css/
+│   │   ├── style.css
+│   │   └── animations.css
+│   │
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── slider.js
+│   │   ├── player.js
+│   │   ├── glass.js
+│   │   └── scroll.js
+│   │
+│   └── assets/
+│       ├── icons/
+│       └── background/
+│
+└── templates/
+    ├── base.html
+    ├── index.html               ← ONE PAGE WEBSITE
+    │
+    ├── sections/
+    │   ├── hero.html
+    │   ├── about.html
+    │   ├── education.html
+    │   ├── skills.html
+    │   ├── automation.html
+    │   ├── video_portfolio.html
+    │   ├── website_portfolio.html
+    │   ├── software_section.html
+    │   ├── extracurricular.html
+    │   ├── hire_me.html
+    │   └── footer.html
+    │
+    └── admin/
+        ├── login.html
+        ├── dashboard.html
+        ├── manage_videos.html
+        ├── manage_websites.html
+        ├── manage_software.html
+        ├── manage_hire_requests.html
+        └── analytics.html

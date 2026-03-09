@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="glass p-10 rounded-3xl">
+
+    <!-- HEADER -->
+
+    <div class="flex justify-between items-center mb-8">
+
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Manage Software
+        </h2>
+
+        <a href="/admin-dashboard" class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+
+    </div>
+
+
+
+    <!-- ================= ADD SOFTWARE ================= -->
+
+    <div class="glass p-6 rounded-2xl mb-10">
+
+        <h3 class="text-xl font-semibold mb-6 text-indigo-300">
+            Upload Software
+        </h3>
+
+        <form id="softwareUploadForm">
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+
+                <input type="text" id="title" placeholder="Software Title" required class="px-4 py-3 rounded-xl bg-white/10 border border-white/20">
+
+                <textarea id="description" rows="3" placeholder="Software Description" required class="px-4 py-3 rounded-xl bg-white/10 border border-white/20"></textarea>
+
+            </div>
+
+
+            <!-- SOFTWARE FILE DROP -->
+
+            <div id="softwareDropZone"
+                class="border-2 border-dashed border-indigo-400 p-10 text-center rounded-xl cursor-pointer hover:bg-white/5 transition mb-6">
+
+                <p class="opacity-70">
+                    Drag & Drop Software Files
+                </p>
+
+                <p class="text-sm opacity-50 mt-2">
+                    or click to select
+                </p>
+
+                <input type="file" id="softwareFiles" multiple class="hidden">
+
+            </div>
+
+
+
+            <!-- PREVIEW IMAGE -->
+
+            <div class="mb-6">
+
+                <label class="block mb-2 text-sm opacity-70">
+                    Preview Image
+                </label>
+
+                <input type="file" id="previewImage" accept="image/*"
+                    class="px-4 py-3 rounded-xl bg-white/10 border border-white/20">
+
+            </div>
+
+
+            <!-- PREVIEW VIDEO -->
+
+            <div class="mb-6">
+
+                <label class="block mb-2 text-sm opacity-70">
+                    Preview Video
+                </label>
+
+                <input type="file" id="previewVideo" accept="video/*"
+                    class="px-4 py-3 rounded-xl bg-white/10 border border-white/20">
+
+            </div>
+
+
+            <button type="button" onclick="startQueueUpload()"
+                class="bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-xl transition">
+
+                Upload Software
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================= UPLOAD QUEUE ================= -->
+
+    <div class="glass p-6 rounded-2xl mb-10">
+
+        <h3 class="text-xl font-semibold mb-6 text-indigo-300">
+            Upload Queue
+        </h3>
+
+        <div id="uploadQueue" class="space-y-4">
+
+            <p class="text-sm opacity-60">
+                No uploads yet
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= SOFTWARE LIST ================= -->
+
+    <div class="glass p-6 rounded-2xl overflow-x-auto">
+
+        <h3 class="text-xl font-semibold mb-6 text-indigo-300">
+            All Software
+        </h3>
+
+        <table class="w-full text-sm text-left">
+
+            <thead class="border-b border-white/20">
+
+                <tr>
+                    <th class="py-3">Title</th>
+                    <th>Likes</th>
+                    <th>Downloads</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="softwareTableBody">
+
+                {% for tool in software %}
+
+                <tr class="border-b border-white/10 hover:bg-white/5">
+
+                    <td class="py-3">
+                        {{ tool[1] }}
+                    </td>
+
+                    <td>
+                        {{ tool[6] }}
+                    </td>
+
+                    <td>
+                        {{ tool[7] }}
+                    </td>
+
+                    <td class="space-x-3">
+
+                        <a href="/admin-edit-software/{{ tool[0] }}" class="text-indigo-400 hover:underline">
+                            Edit
+                        </a>
+
+                        <a href="/admin-delete-software/{{ tool[0] }}" onclick="return confirm('Delete software?')"
+                            class="text-red-400 hover:underline">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    const dropZone = document.getElementById("softwareDropZone")
+    const fileInput = document.getElementById("softwareFiles")
+    const queue = document.getElementById("uploadQueue")
+
+    let uploadQueue = []
+
+    dropZone.onclick = () => fileInput.click()
+
+    dropZone.addEventListener("dragover", e => {
+        e.preventDefault()
+        dropZone.classList.add("bg-white/10")
+    })
+
+    dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("bg-white/10")
+    })
+
+    dropZone.addEventListener("drop", e => {
+        e.preventDefault()
+        dropZone.classList.remove("bg-white/10")
+        handleFiles(e.dataTransfer.files)
+    })
+
+    fileInput.addEventListener("change", () => {
+        handleFiles(fileInput.files)
+    })
+
+
+    function handleFiles(files) {
+
+        for (let file of files) {
+
+            let id = Date.now() + Math.random()
+
+            uploadQueue.push({
+                id: id,
+                file: file,
+                progress: 0,
+                status: "waiting"
+            })
+
+            renderQueue()
+
+        }
+
+    }
+
+
+
+    function renderQueue() {
+
+        queue.innerHTML = ""
+
+        if (uploadQueue.length === 0) {
+            queue.innerHTML = `<p class="text-sm opacity-60">No uploads yet</p>`
+            return
+        }
+
+        uploadQueue.forEach(item => {
+
+            let div = document.createElement("div")
+
+            div.className = "glass p-4 rounded-xl"
+
+            div.innerHTML = `
+
+<div class="flex justify-between mb-2">
+
+<span>${item.file.name}</span>
+
+<span id="status-${item.id}" class="text-sm opacity-70">
+${item.status}
+</span>
+
+</div>
+
+<div class="w-full bg-gray-700 h-2 rounded">
+
+<div id="bar-${item.id}"
+class="bg-indigo-500 h-2 rounded"
+style="width:${item.progress}%"></div>
+
+</div>
+
+`
+
+            queue.appendChild(div)
+
+        })
+
+    }
+
+
+
+    function startQueueUpload() {
+
+        uploadQueue.forEach(item => {
+            if (item.status === "waiting") {
+                uploadFile(item)
+            }
+        })
+
+    }
+
+
+
+    function uploadFile(item) {
+
+        let formData = new FormData()
+
+        formData.append("file", item.file)
+
+        formData.append("title", document.getElementById("title").value)
+        formData.append("description", document.getElementById("description").value)
+
+        const previewImage = document.getElementById("previewImage").files[0]
+        const previewVideo = document.getElementById("previewVideo").files[0]
+
+        if (previewImage) {
+            formData.append("preview_image", previewImage)
+        }
+
+        if (previewVideo) {
+            formData.append("preview_video", previewVideo)
+        }
+
+        let xhr = new XMLHttpRequest()
+
+        xhr.open("POST", "/admin-upload-software", true)
+
+        xhr.upload.onprogress = function (e) {
+
+            if (e.lengthComputable) {
+
+                let percent = Math.round((e.loaded / e.total) * 100)
+
+                item.progress = percent
+
+                document.getElementById(`bar-${item.id}`).style.width = percent + "%"
+
+            }
+
+        }
+
+        xhr.onload = function () {
+
+            item.status = "completed"
+
+            document.getElementById(`status-${item.id}`).innerText = "completed"
+
+            loadSoftwareList()
+
+        }
+
+        xhr.onerror = function () {
+
+            item.status = "error"
+
+            document.getElementById(`status-${item.id}`).innerText = "error"
+
+        }
+
+        xhr.send(formData)
+
+        item.status = "uploading"
+
+        document.getElementById(`status-${item.id}`).innerText = "uploading"
+
+    }
+
+    function loadSoftwareList() {
+
+        fetch("/admin-get-software")
+            .then(res => res.json())
+            .then(software => {
+
+                const table = document.getElementById("softwareTableBody")
+
+                table.innerHTML = ""
+
+                software.forEach(tool => {
+
+                    table.innerHTML += `
+                            <tr class="border-b border-white/10 hover:bg-white/5">
+
+                            <td class="py-3">${tool.title}</td>
+
+                            <td>${tool.likes}</td>
+
+                            <td>${tool.downloads}</td>
+
+                            <td class="space-x-3">
+
+                            <a href="/admin-edit-software/${tool.id}"
+                            class="text-indigo-400 hover:underline">
+                            Edit
+                            </a>
+
+                            <a href="/admin-delete-software/${tool.id}"
+                            onclick="return confirm('Delete software?')"
+                            class="text-red-400 hover:underline">
+                            Delete
+                            </a>
+
+                            </td>
+
+                            </tr>
+                            `
+
+                })
+
+            })
+
+    }
+
+</script>
+
+{% endblock %}

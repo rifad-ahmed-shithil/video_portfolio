@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ config.SITE_NAME }} | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Glass effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Fade animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+<!-- 🔥 NAVBAR -->
+<header class="fixed top-0 left-0 w-full z-50">
+    <nav class="glass mx-auto mt-4 max-w-6xl px-6 py-4 rounded-2xl flex justify-between items-center">
+
+        <!-- Logo -->
+        <div class="text-lg font-bold tracking-wide">
+            <a href="/" class="hover:text-blue-500 transition-colors">
+                {{ config.SITE_NAME }}
+            </a>
+        </div>
+
+        <!-- Menu -->
+        <div class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#about" class="hover:text-indigo-400 transition">About</a>
+            <a href="#skills" class="hover:text-indigo-400 transition">Skills</a>
+            <a href="#video-portfolio" class="hover:text-indigo-400 transition">Videos</a>
+            <a href="#website-portfolio" class="hover:text-indigo-400 transition">Websites</a>
+            <a href="#software" class="hover:text-indigo-400 transition">Software</a>
+            <a href="#hire-me" class="hover:text-indigo-400 transition">Hire Me</a>
+        </div>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn" class="md:hidden text-2xl">
+            ☰
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden glass mt-2 mx-auto max-w-6xl rounded-2xl p-4 md:hidden text-center space-y-3">
+        <a href="#about" class="block hover:text-indigo-400">About</a>
+        <a href="#skills" class="block hover:text-indigo-400">Skills</a>
+        <a href="#video-portfolio" class="block hover:text-indigo-400">Videos</a>
+        <a href="#website-portfolio" class="block hover:text-indigo-400">Websites</a>
+        <a href="#software" class="block hover:text-indigo-400">Software</a>
+        <a href="#hire-me" class="block hover:text-indigo-400">Hire Me</a>
+    </div>
+</header>
+
+<!-- 🔥 MAIN CONTENT -->
+<main class="pt-32 px-4 md:px-8 max-w-6xl mx-auto">
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<!-- 🔥 FOOTER -->
+<footer class="mt-24 py-8 text-center text-sm opacity-70">
+    © {{ config.SITE_NAME }} • Full Stack Developer
+</footer>
+
+<!-- 🔥 JS -->
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+    });
+
+    // Fade in animation on scroll
+    const faders = document.querySelectorAll(".fade-in");
+
+    const appearOptions = {
+        threshold: 0.2
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        });
+    }, appearOptions);
+
+    faders.forEach(fader => {
+        appearOnScroll.observe(fader);
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</body>
+</html>

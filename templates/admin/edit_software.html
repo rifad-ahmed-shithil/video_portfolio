@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="glass p-10 rounded-3xl max-w-5xl mx-auto">
+
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-3xl font-bold text-indigo-400">
+            Edit Software
+        </h2>
+
+        <a href="/admin-software"
+           class="text-sm bg-indigo-600 px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            ← Back
+        </a>
+    </div>
+
+    <!-- ================= CURRENT PREVIEW ================= -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+
+        <!-- Preview Image -->
+        <div>
+            <p class="mb-2 text-sm opacity-70">Current Preview Image</p>
+
+            {% if software[4] %}
+            <img src="{{ url_for('static', filename='uploads/software/previews/' + software[4]) }}"
+                 class="rounded-xl object-cover w-full h-48">
+            {% else %}
+            <div class="w-full h-48 bg-black flex items-center justify-center rounded-xl">
+                No Image
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Preview Video -->
+        <div>
+            <p class="mb-2 text-sm opacity-70">Current Preview Video</p>
+
+            {% if software[5] %}
+            <video controls class="w-full rounded-xl h-48 object-cover">
+                <source src="{{ url_for('static', filename='uploads/software/previews/' + software[5]) }}">
+            </video>
+            {% else %}
+            <div class="w-full h-48 bg-black flex items-center justify-center rounded-xl">
+                No Video
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- ================= EDIT FORM ================= -->
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="space-y-6">
+
+        <!-- Title -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Title</label>
+            <input type="text"
+                   name="title"
+                   value="{{ software[1] }}"
+                   required
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">Description</label>
+            <textarea name="description"
+                      rows="4"
+                      required
+                      class="w-full px-4 py-3 rounded-xl 
+                             bg-white/10 border border-white/20">{{ software[2] }}</textarea>
+        </div>
+
+        <!-- Replace Software File -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Replace Software File (Optional)
+            </label>
+            <input type="file"
+                   name="file"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Replace Preview Image -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Replace Preview Image (Optional)
+            </label>
+            <input type="file"
+                   name="preview_image"
+                   accept="image/*"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <!-- Replace Preview Video -->
+        <div>
+            <label class="block mb-2 text-sm font-semibold">
+                Replace Preview Video (Optional)
+            </label>
+            <input type="file"
+                   name="preview_video"
+                   accept="video/*"
+                   class="w-full px-4 py-3 rounded-xl 
+                          bg-white/10 border border-white/20">
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 
+                       rounded-xl font-semibold transition">
+            Update Software
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
